@@ -1,0 +1,65 @@
+<div class="container-fluid">
+	<h1>Programma di oggi</h1>
+</div>
+<hr>
+<div class="container">
+	<a href="#/dashboard">Dashboard <i class="fas fa-home"></i></a>
+	<div class="row">
+		<div class="col-sm-8 col-sm-offset-2">
+			<div class="table-responsive">
+				<table class="table table-bordered">
+					<thead>
+						<th>Giorno</th>
+						<th>Descrizione</th>
+						<th>Dalle</th>
+						<th>Alle</th>
+						<th>Aula</th>
+						<th>Note</th>
+						<th></th>
+					</thead>
+					<tbody>
+						<tr ng-repeat="e in eventi">
+							<td>{{e.giorno}}</td>
+							<td><strong>{{e.descrizione}}</strong></td>
+							<td>{{e.dalle}}</td>
+							<td>{{e.alle}}</td>
+							<td><strong class="text-info">{{e.aula}}</strong></td>
+							<td class="text-center">
+								<button data-toggle="modal" data-target="#myModal" ng-click="apriNote($index)" class="btn  btn-rounded btn-primary">
+									<i  class="fas fa-file-alt"></i>
+								</button>
+							</td>
+							<td>
+								<button class="btn btn-rounded btn-danger" ng-click="eliminaEvento(e.id)">
+									<i class="far fa-trash-alt"></i>
+								</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<div ng-show="eventi.length == 0" class="text-center"><h3>Nessun evento trovato</h3></div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Modal -->
+<div id="myModal" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-sm">
+
+    <!-- Modal content-->
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">{{selezione.descrizione}}  - Note</h4>
+      </div>
+      <div class="modal-body">
+        <p>{{selezione.note}}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Chiudi</button>
+      </div>
+    </div>
+
+  </div>
+</div>

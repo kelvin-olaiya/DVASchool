@@ -1,0 +1,57 @@
+<!--
+<div class="container-fluid login-container">
+	<h1>Liceo Scientifico L. Da Vinci Jesi</h1>
+	<div class="login-form">
+		<div class="container text-center">
+			<form>
+				<div class="form-group">
+					<label for="username">Username</label>
+					<input type="text" name="username" class="form-control" ng-model="user.username">
+				</div>
+				<div class="form-group">
+					<label for="password">Password</label>
+					<input type="password" name="password" class="form-control" ng-model="user.password">
+				</div>
+				<button class="btn btn-success btn-rounded btn-lg" ng-click="login()">ENTRA</button>
+			</form>
+		</div>
+	</div>
+</div>
+-->
+<style type="text/css">
+	body {
+		background: url('assets/img/background.jpg') no-repeat 50% 50%;
+		background-size: cover;
+	}
+
+	.jumbotron {
+		background-color: rgba(216,216,216,0.5);
+		/*margin-left: 0;
+		margin-right: 0:*/
+	}
+
+</style>
+
+<div class="jumbotron text-center">
+	<h2>Liceo Da Vinci Jesi</h2>
+	<p>Pagina d'accesso</p>
+</div>
+<div class="container login-container">
+    <div class="row">
+        <div class="col-md-offset-3 col-md-6 login-form-1">
+			<h3>Accesso</h3>
+            <h4 ng-show="badLogin" class="text-danger">Username o password errati, Riprova</h4>
+            <form>
+				<div class="form-group">
+            		<input type="text" ng-model="user.username" class="form-control" placeholder="Nome utente *" value="" />
+            	</div>
+            	<div class="form-group">
+                	<input type="password" ng-model="user.password" class="form-control" placeholder="Password *" value="" />
+            	</div>
+            	<div class="form-group">
+                	<button type="submit" ng-click="login()" class="btnSubmit" value="Login" >ENTRA</button>
+            	</div>
+			</form>
+        </div>
+    </div>
+</div>

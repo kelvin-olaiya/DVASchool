@@ -1,0 +1,48 @@
+
+<div class="container-fluid">
+	<h1>Eventi</h1>
+</div>
+<hr>
+<div class="container">
+	<div class="row" style="margin-bottom: 50px;">
+		<div class="col-md-9 home-left ">
+			<h1 class="text-primary">Oggi</h1>
+			<hr>
+			<div class="col-md-6" ng-repeat="e in eventiOdierni">
+				<div class="activity">
+					<div class="bg-black activity-title">
+						<h3>{{e.descrizione}}</h3>
+					</div>
+					<div class="activity-description">
+						<p><strong>Aula:</strong> {{e.aula}}</p>
+						<p><strong>Docente:</strong> {{e.docente}}</p>
+						<p><strong>Orario:</strong> {{e.dalle}} - {{e.alle}}</p>
+					</div>
+				</div>
+			</div>
+			<div ng-show="eventiOdierni.length == 0" class="col-xs-12">
+				<h3>Nessun evento programmato per oggi</h3>
+			</div>
+		</div>
+
+		<div class="col-md-3 home-right ">
+			<h2 class="text-info">Prossimi eventi</h2>
+			<hr>
+			<div class="evento" ng-repeat="e in eventiProssimi">
+				<div>
+					<h3>{{e.giorno}}</h3>
+				</div>
+				<hr>
+				<div>
+					<p><strong>Docente:</strong> {{e.docente}}</p>
+					<p><strong>Descrizione:</strong> {{e.descrizione}}</p>
+					<p><strong>Orario:</strong> {{e.dalle}} - {{e.alle}}</p>
+					<p><strong>Aula:</strong> {{e.aula}}</p>
+				</div>
+			</div>
+			<div ng-show="eventiProssimi.length == 0">
+				<h3>Nessun evento trovato</h3>
+			</div>
+		</div>
+	</div>
+</div>

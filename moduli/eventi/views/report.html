@@ -1,0 +1,49 @@
+<div class="container-fluid">
+	<h1>Report</h1>
+</div>
+<hr>
+<div class="container">
+	<a href="#/dashboard">Dashboard <i class="fas fa-home"></i></a>
+	<div class="row">
+		<div class="col-sm-8 col-sm-offset-2">
+			<div ng-repeat="(m, rep) in report track by $index">
+				<h3 class="text-primary">{{mesi[m]}}</h3>
+				<div class="row">
+					<div class="col-sm-4" style="padding: 20px;" ng-repeat="r in rep">
+						<p><strong>Giorno: </strong>{{r.giorno}}</p>
+						<p><strong>Aula: </strong>{{r.aula}}</p>
+						<p><strong>Descrizione: </strong>{{r.descrizione}}</p>
+						<p><strong>Orario: </strong>{{r.dalle}} - {{r.alle}}</p>
+						<p><strong>Note: </strong><button data-toggle="modal" data-target="#myModal" ng-click="apriNote(m, $index)" class="btn btn-link">visualizza</button></p>
+					</div>
+				</div>
+				<hr>
+			</div>
+			<div class="text-center" ng-show="report.length == 0">
+				<h3>Nessun dato disponibile</h3>
+			</div>
+			
+
+		</div>
+	</div>
+</div>
+
+<div id="myModal" class="modal fade" role="dialog">
+  <div class="modal-dialog modal-sm">
+
+    <!-- Modal content-->
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">&times;</button>
+        <h4 class="modal-title">{{selezione.descrizione}} - Note</h4>
+      </div>
+      <div class="modal-body">
+        <p>{{selezione.note}}</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-dismiss="modal">Chiudi</button>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,171 @@
+<div class="container-fluid">
+	<h1>Nuovo Evento</h1>
+</div>
+<hr>
+<div class="container">
+	<div class="row">
+		<div class="col-sm-8 col-sm-offset-2">
+			<p class="text-muted">Campi obbligatori*</p>
+			<form style="margin-bottom: 20px;">
+				<div class="row">
+					<div class="col-xs-12">
+						<div class="form-group">
+							<label>Descrizione*</label>
+							<input type="text" name="description" ng-model="evento.descrizione" class="form-control">
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-sm-6">
+						<div class="form-group">
+							<label>Giorno*</label>
+							<input js-datetimepicker  format="DD/MM/YYYY" ng-model="evento.giorno" type="text" name="date" class="form-control">
+						</div>
+					</div>
+					<div class="col-sm-3 col-xs-6">
+						<div class="form-group">
+							<label>Dalle*</label>
+							<input type="text" name="from" ng-model="evento.dalle" js-datetimepicker class="form-control">
+						</div>
+					</div>
+					<div class="col-sm-3 col-xs-6">
+						<div class="form-group">
+							<label>Alle*</label>
+							<input type="text" name="to" ng-model="evento.alle" js-datetimepicker class="form-control">
+						</div>
+					</div>
+				</div>
+
+				<div class="row">
+					<div class="col-xs-12">
+						<div class="form-group">
+							<label>Note</label>
+							<textarea rows="3" class="form-control" ng-model="evento.note"></textarea>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-xs-6">
+						<div class="form-group">
+							<button ng-disabled="!(evento.giorno > '' && evento.dalle > '' && evento.alle > '')" class="btn btnSubmit btn-kelvin" ng-click="scegliAula()" data-toggle="modal" data-target="#myModal">AULA</button>
+						</div>
+					</div>
+					<div class="col-xs-6">
+						<div class="form-group">
+							
+							<input type="text" name="to" class="form-control" ng-model="classeSelezionata" disabled="true">
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-sm-6 text-left" style="margin: 20px 0;">
+						<button class="btn btnSubmit btn-success border" ng-click="invia()">INVIA</button>
+					</div>
+					<div class="col-sm-6 text-right" style="margin: 20px 0;">
+						<a class="btn btnSubmit btn-danger border" href="#/dashboard">ANNULLA</a>
+					</div>
+				</div>
+				<!-- Trigger the modal with a button -->
+			
+			</form>
+			
+
+			
+
+			<!-- Modal -->
+			<div id="myModal" class="modal fade" role="dialog">
+			  <div class="modal-dialog">
+
+			    <!-- Modal content-->
+			    <div class="modal-content">
+			      <div class="modal-header">
+			        <button type="button" class="close" data-dismiss="modal">&times;</button>
+			        <h4 class="modal-title">Seleziona aula</h4>
+			      </div>
+			      <div class="modal-body">
+			      	
+			      	<span ng-show="(selezionaAula.step == 2 || selezionaAula.step == 3)  && selezionaAula.tipo != 'aula'" class="label label-info">
+			      		Laboratorio
+			      	</span>
+			      	&nbsp
+			      	<span ng-show="(selezionaAula.step == 2 || selezionaAula.step == 3) && selezionaAula.tipo == 'aula'" class="label label-info">
+			      		Classe
+			      	</span>
+			      	&nbsp
+			      	<span ng-show="selezionaAula.step == 3 && selezionaAula.edificio == 1" class="label label-primary">
+			      		Edificio 1
+			      	</span>
+			      	&nbsp
+			      	<span ng-show="selezionaAula.step == 3 && selezionaAula.edificio == 2" class="label label-primary">
+			      		Edificio 2
+			      	</span>
+
+			      	<p ng-show="selezionaAula.step == 1">Scegli la tipologia</p>
+			      	<p ng-show="selezionaAula.step == 2">Scegli l'edificio</p>
+			      	<p ng-show="selezionaAula.step == 3">Selezione l'aula</p>
+
+			      	<div ng-show="selezionaAula.step == 1">
+			      		<div class="row">
+			      			<div class="col-sm-6">
+			      				<div class="text-center sel-aula-btn" ng-click="selezionaTipo('---')">
+			      					LABORATORIO
+			      				</div>
+			      			</div>
+
+			      			<div class="col-sm-6">
+			      				<div class="text-center sel-aula-btn" ng-click="selezionaTipo('aula')">
+			      					CLASSE
+			      				</div>
+			      			</div>
+			      		</div>
+			      	</div>
+
+			      	<div ng-show="selezionaAula.step == 2">
+			      		<button class="btn btn-link" ng-click="scegliAula()">indietro</button>
+			      		<div class="row">
+			      			<div class="col-sm-6">
+			      				<div class="text-center sel-aula-btn" ng-click="selezionaEdificio(1)">
+			      					EDIFICIO 1
+			      				</div>
+			      			</div>
+
+			      			<div class="col-sm-6">
+			      				<div class="text-center sel-aula-btn" ng-click="selezionaEdificio(2)">
+			      					EDIFICIO 2
+			      				</div>
+			      			</div>
+			      		</div>
+			      	</div>
+
+			      	<div ng-show="selezionaAula.step == 3">
+			      		<button class="btn btn-link" ng-click="selezionaTipo(selezionaAula.tipo)">indietro</button>
+			      		<div class="row">
+			      			<div class="col-sm-12">
+			      				<div class="text-center" ng-show="aule.length == 0">
+			      					<h3 class="text-info">Nessun risultato</h3>
+			      				</div>
+			      				<div class="row">
+			      					<div ng-class="{'col-sm-3': selezionaAula.tipo == 'aula', 'col-sm-6': selezionaAula.tipo != 'aula'}" ng-repeat="a in aule">
+			      						<div class="sel-aula-classe text-center" data-dismiss="modal" ng-click="confermaAula(a.id, a.cod_aula)">
+			      							<strong>{{a.cod_aula}}</strong><br>
+			      						</div>
+			      					</div>
+			      				</div>
+			      			</div>
+			      		</div>
+			      	</div>
+			      </div>
+			      <div class="modal-footer">
+			      	<button type="button" class="btn btn-default" data-dismiss="modal">Annulla</button>	
+			      </div>
+			    </div>
+
+			  </div>
+			</div>
+
+		</div>
+	</div>
+</div>
+
+

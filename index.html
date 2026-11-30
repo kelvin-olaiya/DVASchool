@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html ng-app="DaVinciAfterSchool">
+	<head>
+		<title>DVAfterSchool</title>
+		<meta charset="utf-8"> 
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<!-- Latest compiled and minified CSS -->
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.6/sweetalert2.min.css" />
+		<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+		<link rel="stylesheet" href="assets/js/datetimepicker/bootstrap-datetimepicker.min.css">
+		<link rel="stylesheet" type="text/css" href="assets/css/stylesheet.css">
+
+		<!-- Font Awesome -->
+		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.2/css/all.css" integrity="sha384-/rXc/GQVaYpyDdyxK+ecHPVYJSN9bmVFBvjA/9eOB+pb3F2w2N6fc5qB9Ew5yIns" crossorigin="anonymous">
+
+		<link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Raleway" rel="stylesheet">
+	</head>
+	<body>
+		<nav ng-controller="NavbarController" class="navbar navbar-default navbar-fixed-top ng-scope" id="navbar">
+		  <div class="container">
+		    <div class="navbar-header">
+		      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+		        <span class="icon-bar"></span>
+		        <span class="icon-bar"></span>
+		        <span class="icon-bar"></span> 
+		      </button>
+		      <a class="navbar-brand" href="#/">DVAfterSchool</a>
+		    </div>
+		    <div class="collapse navbar-collapse" id="myNavbar">
+		      <ul class="nav navbar-nav navbar-right">
+		   		<li ng-hide="showLoginButton">
+		   			<a href="#/dashboard" >
+		   				Dashboard <i class="fas fa-home" aria-hidden="true"></i>
+		   			</a>
+		   		</li>
+		   		<li class="ng-scope">
+		   			<a href="#/login" ng-show="showLoginButton">Accesso <i class="far fa-sign-in" aria-hidden="true"></i></a>
+		   			<a href="#/" ng-click="logout()" ng-hide="showLoginButton">
+		   				Esci <i class="far fa-sign-out" aria-hidden="true"></i>
+		   			</a>
+		   		</li>
+		      </ul>
+		    </div>
+		  </div>
+		</nav>
+		<div ng-view></div>
+
+		<footer class="container-fluid text-center">
+  			<p>Kelvin Olaiya</p>
+  			<p>5BS - Liceo Scientifico "L. Da Vinci" Jesi</p>
+		</footer>
+
+		<!-- Angular JS -->
+		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.0/angular.min.js"></script>
+		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.0/angular-route.min.js"></script>
+		<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.7.0/angular-cookies.min.js"></script>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/ngStorage/0.3.6/ngStorage.min.js"></script>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/limonte-sweetalert2/6.6.6/sweetalert2.min.js"></script>
+
+		<!-- jQuery library -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+		<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>-->
+		<!-- Latest compiled JavaScript -->
+		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+
+  		<script src="applicazione/config.js"></script>
+  		<script src="applicazione/app.js"></script>
+  		<script src="applicazione/services.js"></script>
+  		<script src="applicazione/directives.js"></script>
+		<script src="moduli/dashboard/DashboardController.js"></script>
+		<script src="moduli/eventi/EventiController.js"></script>
+		<script src="moduli/dashboard/HomeController.js"></script>
+		<script src="moduli/autenticazione/LoginController.js"></script>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.13.0/moment.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.37/js/bootstrap-datetimepicker.min.js"></script>
+	</body>
+</html>

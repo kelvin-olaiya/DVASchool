@@ -1,0 +1,255 @@
+body {
+	font-family: 'Montserrat', sans-serif;
+	margin: 0;
+	padding: 0;
+	position: relative;
+	padding-top: 50px;
+	padding-bottom: 60px;
+}
+/*
+input[type=text], input[type=password] {
+	border-top: 0px;
+	border-left: 0px;
+	border-right: 0px;
+	border-bottom: 2px solid black;
+	border-radius: 35px;
+	font-size: 20px;
+	font-family: 'Raleway', sans-serif;
+}
+
+
+.login-container {
+	font-family: 'Montserrat', sans-serif;
+	background: url('../img/copertina.jpg') no-repeat 50% 50%;
+	height: 100vh;
+	width: 100%;
+	background-size: cover;
+}
+
+.login-form {
+	position: relative;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%,-50%);
+}
+
+.login-form > .container {
+	background-color: rgba(51,153,255,0.4);
+	padding: 50px;
+	width: 600px;
+}
+
+.login-form  .form-group {
+	margin-bottom: 50px;
+}
+
+.login-form button {
+	border-radius: 50px;
+	width: 100px;
+	border: 0px;
+}
+
+.login-form form {
+	width: 350px;
+	margin: auto;
+}
+*/
+
+/*nav {
+	background-color: #1565c0;
+}*/
+
+.login-container{
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+.login-form-1{
+    padding: 9%;
+    background:rgba(40,39,38, 0.8);
+    box-shadow: 0 5px 8px 0 rgba(0, 0, 0, 0.2), 0 9px 26px 0 rgba(0, 0, 0, 0.19);
+}
+.login-form-1 h3{
+    text-align: center;
+    margin-bottom:12%;
+    color:#fff;
+}
+.btnSubmit{
+    font-weight: 600;
+    width: 50%;
+    color: #282726;
+    background-color: #fff;
+    border: none;
+    border-radius: 1.5rem;
+    padding:2%;
+}
+
+.btn-kelvin {
+	background-color: #2F2F2C;
+	color: white;
+}
+
+.btn-kelvin:hover {
+	background-color: black;
+	color: #E9E9DA  ;
+}
+
+.btn-kelvin:selected {
+	color: white;
+}
+
+.btn-kelvin:focus {
+	color: white;
+}
+
+footer {
+	color: white;
+	background-color: #302D2D;
+	padding: 20px;
+	margin: 0;
+}
+
+
+.db-activity-1 {
+	padding: 20px;
+	background-color: rgb(86, 168, 220);
+	min-height: 400px;
+}
+
+.db-activity-2 {
+	padding: 20px;
+	background-color: rgb(238, 233, 82);
+	min-height: 400px;
+}
+
+.db-activity-3 {
+	padding: 20px;
+	background-color: rgb(220, 109, 86);
+	min-height: 400px;
+}
+.db-activity-4 {
+	padding: 20px;
+	background-color: rgb(90, 189, 191);
+	min-height: 400px;
+}
+
+.db-activity-5 {
+	padding: 20px;
+	background-color: rgb(90, 191, 105);
+	min-height: 400px;
+}
+
+.db-activity-icon {
+	font-size: 125px;
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+
+.bg-black {
+	background-color: black;
+	color: white;
+}
+
+.activity {
+	padding: 5px;
+	margin-bottom: 10px;
+}
+.activity-title {
+	font-size: 20px;
+	padding: 5px;
+}
+.activity-description {
+	padding: 10px;
+	border-left: 1px solid black;
+	border-right:  1px solid black;
+	border-bottom:  1px solid black;
+}
+
+.evento {
+	border-left: 3px solid #A2CCF2;
+	border-bottom: 1px solid black;
+	padding: 10px;
+	margin-bottom: 10px;
+}
+
+.home-left, .home-right {
+	max-height: 700px;
+	overflow-y: scroll;
+}
+
+.sel-aula-btn {
+	color: white;
+	margin: 10px;
+	padding: 35px;
+	font-weight: 400;
+	background-color: black;
+}
+.sel-aula-classe {
+	color: white;
+	padding: 20px;
+	background-color: #686a85;
+	margin: 5px;
+}
+
+.border {
+	border: 0.5px solid black;
+}
+
+.home-right::-webkit-scrollbar-track
+{
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+	border-radius: 10px;
+	background-color: #F5F5F5;
+}
+.home-right::-webkit-scrollbar
+{
+	width: 5px;
+	background-color: #F5F5F5;
+}
+
+.home-right::-webkit-scrollbar-thumb
+{
+	border-radius: 10px;
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+	background-color: #555;
+}
+
+
+
+
+
+.home-left::-webkit-scrollbar-track
+{
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+	border-radius: 10px;
+	background-color: #F5F5F5;
+}
+.home-left::-webkit-scrollbar
+{
+	width: 5px;
+	background-color: #F5F5F5;
+}
+
+.home-left::-webkit-scrollbar-thumb
+{
+	border-radius: 10px;
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
+	background-color: #555;
+}
+
+
+.scrollbar
+{
+	margin-left: 30px;
+	float: left;
+	height: 300px;
+	width: 65px;
+	background: #F5F5F5;
+	overflow-y: scroll;
+	margin-bottom: 25px;
+}
+
+/*
+blu 86, 168, 220
+giallo 238, 233, 82
+rosso 220, 109, 86
+*/
