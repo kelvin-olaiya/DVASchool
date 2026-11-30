@@ -26,7 +26,7 @@
 				$dalle = $dati['dalle'];
 				$alle = $dati['alle'];
 				$idAula = $dati['idAula'];
-				$idDocente = $user_data['id'];
+				$idDocente = (isset($dati['idDocente']) && $dati['idDocente'] > '') ? $dati['idDocente'] : $user_data['id'];
 				$note = $dati['note'];
 
 				if(strtotime($dalle) > strtotime($alle))

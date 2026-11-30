@@ -39,8 +39,26 @@ class DocentiMgr
 		$query->execute(array($username));
 
 		$row = $query->fetchObject();
-		$row->type = USER_TYPE_DOC; 
+		$row->type = $row->level == 3 ? USER_TYPE_ADMIN : USER_TYPE_DOC; 
 		return $row;
 		
+	}
+
+	public function getDocenti()
+	{
+		global $db;
+
+		$sql = "SELECT id,  CONCAT(nome, ' ', cognome) as descrizione, nome, cognome, username FROM klv_docenti where id != -1 ORDER BY cognome";
+
+		$query = $db->prepare($sql);
+		$query->execute();
+
+		$docenti = array();
+		while($row = $query->fetchObject())
+		{
+			$docenti[] = $row;
+		}
+
+		return $docenti;
 	}
 }

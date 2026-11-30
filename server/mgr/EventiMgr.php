@@ -17,9 +17,9 @@ class EventiMgr
 			$params[] = $edificio;
 		}
 
-		if($tipo > '')
+		if($tipo > 0)
 		{
-			$filters[] = $tipo == 'aula' ? " tipo = ? " : " tipo != ? ";
+			$filters[] = " tipo = ? ";
 			$params[] = $tipo;
 		}
 
@@ -98,7 +98,7 @@ class EventiMgr
 	{
 		global $db;
 
-		$sql = "SELECT klv_attivita.id, klv_aule.cod_aula as aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
+		$sql = "SELECT klv_attivita.id, klv_aule.aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
 				klv_attivita.dalle, klv_attivita.alle, klv_attivita.note, klv_attivita.descrizione
 				FROM klv_attivita
 				JOIN klv_aule ON klv_aule.id = klv_attivita.idAula
@@ -131,8 +131,8 @@ class EventiMgr
 	{
 		global $db;
 
-		$sql = "SELECT klv_attivita.id, klv_aule.cod_aula as aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
-				klv_attivita.dalle, klv_attivita.alle, klv_attivita.note, klv_attivita.descrizione
+		$sql = "SELECT klv_attivita.id, klv_aule.aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
+				klv_attivita.dalle, klv_attivita.alle, klv_attivita.note, klv_attivita.descrizione, klv_aule.cod_aula
 				FROM klv_attivita
 				JOIN klv_aule ON klv_aule.id = klv_attivita.idAula
 				JOIN klv_docenti ON klv_attivita.idDocente = klv_docenti.id
@@ -173,7 +173,7 @@ class EventiMgr
 	public function report($idDocente=0)
 	{
 		global $db;
-		$sql = "SELECT klv_attivita.id, klv_aule.cod_aula as aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
+		$sql = "SELECT klv_attivita.id, klv_aule.aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
 				klv_attivita.dalle, klv_attivita.alle, klv_attivita.note, klv_attivita.descrizione
 				FROM klv_attivita
 				JOIN klv_aule ON klv_aule.id = klv_attivita.idAula

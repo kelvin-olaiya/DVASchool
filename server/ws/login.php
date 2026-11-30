@@ -27,6 +27,9 @@
 				
 				break;
 		}
-
-		
 	}
+
+	// if($loginMgr->updateLdapDocenti())
+	// {
+	// 	echo "docenti inseriti con successo";
+	// }

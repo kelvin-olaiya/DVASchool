@@ -9,13 +9,20 @@ function eventiController($scope, $rootScope, $route, wsService)
 	
 }
 
-function nuovoEvento($scope, $rootScope, $route, wsService, $location)
+function nuovoEvento($scope, $rootScope, $route, wsService, $location, $localStorage)
 {
+	$scope.isAdmin = $localStorage.currentUser.user.type == 2 ? true : false;
 	$scope.aule = [];
 	$scope.selezionaAula = {};
 
 	$scope.selezionaAula.step = 1;
 	$scope.evento = {};
+	
+	$scope.docenti = [];
+	
+	wsService.get('docenti.php', {action: 'gd'}, function(response){
+		$scope.docenti = response.data;
+	});
 
 
 	$scope.scegliAula = function()
@@ -82,6 +89,7 @@ function nuovoEvento($scope, $rootScope, $route, wsService, $location)
 			alle: $scope.evento.alle,
 			idAula: $scope.evento.idAula,
 			note: $scope.evento.note,
+			idDocente: $scope.evento.idDocente
 		},function(response)
 		{
 			console.log("Evento creato");

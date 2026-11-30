@@ -13,12 +13,15 @@
 		<!-- Font Awesome -->
 		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.4.2/css/all.css" integrity="sha384-/rXc/GQVaYpyDdyxK+ecHPVYJSN9bmVFBvjA/9eOB+pb3F2w2N6fc5qB9Ew5yIns" crossorigin="anonymous">
 
+		<!-- JS Select2 -->
+		<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/css/select2.min.css" rel="stylesheet" />
+
 		<link href="https://fonts.googleapis.com/css?family=Montserrat" rel="stylesheet">
 		<link href="https://fonts.googleapis.com/css?family=Roboto" rel="stylesheet">
 		<link href="https://fonts.googleapis.com/css?family=Raleway" rel="stylesheet">
 	</head>
 	<body>
-		<nav ng-controller="NavbarController" class="navbar navbar-default navbar-fixed-top ng-scope" id="navbar">
+		<nav ng-controller="NavbarController" ng-show="showNavBar" class="navbar navbar-default navbar-fixed-top ng-scope" id="navbar">
 		  <div class="container">
 		    <div class="navbar-header">
 		      <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
@@ -45,11 +48,12 @@
 		    </div>
 		  </div>
 		</nav>
+		
 		<div ng-view></div>
 
 		<footer class="container-fluid text-center">
   			<p>Kelvin Olaiya</p>
-  			<p>5BS - Liceo Scientifico "L. Da Vinci" Jesi</p>
+  			<p><i class="far fa-copyright"></i>2019 - Liceo Scientifico "L. Da Vinci" Jesi</p>
 		</footer>
 
 		<!-- Angular JS -->
@@ -62,6 +66,9 @@
 
 		<!-- jQuery library -->
 		<script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.4/jquery.min.js"></script>
+
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js"></script>
+
 		<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>-->
 		<!-- Latest compiled JavaScript -->
 		<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
@@ -73,10 +80,16 @@
   		<script src="applicazione/directives.js"></script>
 		<script src="moduli/dashboard/DashboardController.js"></script>
 		<script src="moduli/eventi/EventiController.js"></script>
-		<script src="moduli/dashboard/HomeController.js"></script>
+		<script src="moduli/home/HomeController.js"></script>
 		<script src="moduli/autenticazione/LoginController.js"></script>
+		<script src="moduli/admin/AuleController.js"></script>
+		<script src="moduli/admin/DashboardController.js"></script>
+		<script src="moduli/admin/SostituzioniController.js"></script>
+		
 
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.13.0/moment.min.js"></script>
 		<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datetimepicker/4.17.37/js/bootstrap-datetimepicker.min.js"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.58/pdfmake.min.js" integrity="sha256-OTZ52txWFX9FcHKxJDvp7VYnyLrrYK1wKiS7hZafU/c=" crossorigin="anonymous"></script>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.58/vfs_fonts.js" integrity="sha256-UsYCHdwExTu9cZB+QgcOkNzUCTweXr5cNfRlAAtIlPY=" crossorigin="anonymous"></script>
 	</body>
 </html>

@@ -1,0 +1,53 @@
+<div class="container">
+	<div class="dSostituzioni-header text-center">
+		<h1>Liceo Scientifico Statatale L. Da Vinci" Jesi (AN)</h1>
+		<h3>Sostituzioni del {{oggi.toISOString().substr(0,10).split('-').reverse().join('/')}}</h3>
+	</div>
+	<hr>
+	<div class="table-responsive" ng-show="sostituzioniSalvate.length > 0">
+		<table class="table table-bordered tabella-sostituzioni display">
+			<thead>
+				<th>Docente Assente</th>
+				<th class="text-center">Ora</th>
+				<th class="text-center">Classe</th>
+				<th>Docente supplente</th>
+				<th class="text-center">P</th>
+				<th class="text-center">D</th>
+				<th class="text-center">R</th>
+			</thead>
+			<tbody>
+				<tr ng-repeat-start="s in sostituzioniSalvate track by $index" class="v-align-middle" ng-class="{'bg-light': $odd}">
+					<td rowspan="{{s.righe.length + 1}}">{{docenteById(s.idDocAssente).descrizione}}</td>
+				</tr>
+				<tr ng-repeat="r in s.righe track by $index" class="supplenza" ng-repeat-end>
+					<td class="text-center">{{r.ora}}</td>
+					<td class="text-center text-info h3">{{classeById(r.idClasse).classe}}</td>
+					<td>
+						<span ng-show="r.idDocSostituto != -1">
+							{{docenteById(r.idDocSostituto).descrizione}}
+						</span>
+						<span ng-show="r.idDocSostituto == '-1'">
+							{{r.note}}
+						</span>
+					</td>
+					<td class="text-center">
+						<i ng-show="sostituzioniSalvate[$parent.$index].righe[$index].tipologia.P" class="fas fa-circle " style="font-size: 30px"></i>
+					</td>
+					<td class="text-center">
+						<i ng-show="sostituzioniSalvate[$parent.$index].righe[$index].tipologia.D" class="fas fa-circle " style="font-size: 30px"></i>
+					</td>
+					<td class="text-center">
+						<i ng-show="sostituzioniSalvate[$parent.$index].righe[$index].tipologia.R" class="fas fa-circle " style="font-size: 30px"></i>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+	
+	<div ng-show="sostituzioniSalvate.length == 0" class="text-center" style="margin-top: 20vh">
+		<i class="far fa-calendar-check text-info" style="font-size: 70px;"></i>
+		<h4>Nessuna sostituzione</h4>
+	</div>
+	
+	
+</div>

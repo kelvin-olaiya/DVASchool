@@ -1,0 +1,76 @@
+<div class="jumbotron text-center">
+	<!--style="color: white; background-image: url('assets/img/qwerty.jpeg'); background-size: cover"-->
+	<h2>Liceo Da Vinci Jesi</h2>
+	<p style="letter-spacing: 10px">{{oggi.toISOString().substr(0,10).split('-').reverse().join('/')}}</p>
+	<!--<p style="letter-spacing: 10px">30 Agosto 2019</p>-->
+</div>
+
+<div class="container">
+	<h3>Le attivita di oggi</h3>
+		
+	<!--<ul class="nav nav-tabs nav-justified">
+  		<li class="active"><a >Oggi</a></li>
+  		<li><a >Domani</a></li>
+	</ul>-->
+	
+	<div class="row">
+		
+		<div class="home-today-events row">
+			<div class="col-sm-6 col-md-4" ng-repeat="e in eventiOdierni">
+				<div class="activity">
+					<div class="bg-black activity-title">
+						<h3>{{e.descrizione}}</h3>
+					</div>
+					<div class="activity-description">
+						<p class="h4">
+							<strong>Aula:</strong><span class="text-warning" ng-show="e.cod_aula == '---'"> Da definire</span>
+							<span class="text-info" ng-hide="e.cod_aula == '---'">{{e.cod_aula}} - ({{e.aula}})</span>
+						</p>
+						<p><strong>Docente:</strong> {{e.docente}}</p>
+						<p><strong>Orario:</strong> {{e.dalle}} - {{e.alle}}</p>
+					</div>
+				</div>
+			</div>
+			
+			<div class="col-xs-12 text-center" ng-show="eventiOdierni.length == 0">
+				<h3>Non ci sono attivita in programma</h3>
+			</div>
+		</div>
+
+
+		<!-- <div class="col-sm-6 col-md-4 col-lg-3" ng-repeat="e in eventiProssimi">
+			<div class="db-event-tab">
+				<div class="db-event-tab-date">
+					{{e.giorno}}
+				</div>
+				<div class="db-event-tab-info">
+					<p><strong>Docente:</strong> {{e.docente}}</p>
+					<p><strong>Descrizione:</strong> {{e.descrizione}}</p>
+					<p><strong>Orario:</strong> {{e.dalle}} - {{e.alle}}</p>
+					<p><strong>Aula:</strong> {{e.aula}}</p>
+				</div>
+			</div>
+		</div> -->
+
+		
+
+		<!-- <div class="home-future-events">
+			<div class="evento" ng-repeat="e in eventiProssimi">
+				<div>
+					<h3>{{e.giorno}}</h3>
+				</div>
+				<hr>
+				<div>
+					<p><strong>Docente:</strong> {{e.docente}}</p>
+					<p><strong>Descrizione:</strong> {{e.descrizione}}</p>
+					<p><strong>Orario:</strong> {{e.dalle}} - {{e.alle}}</p>
+					<p><strong>Aula:</strong> {{e.aula}}</p>
+				</div>
+			</div>
+			<div ng-show="eventiProssimi.length == 0">
+				<h3>Nessun evento trovato</h3>
+			</div>
+		</div> -->
+		
+	</div>
+</div>
