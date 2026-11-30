@@ -4,6 +4,8 @@ function homeController($scope, $rootScope, $route, wsService)
 {
 	$scope.eventiProssimi = [];
 	$scope.eventiOdierni = [];
+	
+	$scope.oggi = new Date(); 
 
 	$scope.loadProssimiEventi = function()
 	{
@@ -27,7 +29,6 @@ function homeController($scope, $rootScope, $route, wsService)
 		function(response)
 		{
 			$scope.eventiOdierni = response.data;
-			console.log($scope.eventiOdierni)
 		});
 	}
 

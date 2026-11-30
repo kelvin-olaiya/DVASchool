@@ -1,0 +1,259 @@
+<div class="container">
+	<h3>Gestione sostituzioni</h3>
+	<hr>
+	<div class="container-fluid date-changer text-center">
+		<div class="icon" ng-click="goToPrevDay()"><i class="fas fa-chevron-left"></i></div>
+		<div class="text-muted">{{giorni[datePrev.getDay()]}} {{datePrev.toISOString().substr(0, 10).split('-').reverse().join('/')}}</div>
+		<div class="today " ng-click="dateReset()">
+			<span class="text-primary">
+				{{giorni[dateCurrent.getDay()]}} {{dateCurrent.toISOString().substr(0, 10).split('-').reverse().join('/')}}<br>
+				<!--<button class="btn btn-link">cambia</button>-->
+			</span>
+			
+			<!--<span>
+				<input id="dateChange" ng-model="datePick" placeholder="seleziona..." class="form-control text-right" type="text" js-datetimepicker="" format="DD/MM/YYYY"/>
+			</span>-->
+		</div>
+		<div class="text-muted">{{giorni[dateNext.getDay()]}} {{dateNext.toISOString().substr(0, 10).split('-').reverse().join('/')}}</div>
+		<div class="icon" ng-click="goToNextDay()"><i class="fas fa-chevron-right"></i></div>
+	</div>
+	<hr>
+
+	<div ng-show="alreadyAdded() && !editing">
+		<div class="row form-group">
+			<button class="btn btn-primary btn-md" ng-show="canAdd()" ng-click="editSostituzioni()"><i class="fas fa-pen"></i> Modifica</button>
+			<button class="btn btn-danger btn-md" ng-show="canAdd()" ng-click="deleteSostituzioni()"><i class="fas fa-trash"></i> Elimina</button>
+			<button class="btn btn-default btn-md" ng-click="buildPDF()"><i class="fas fa-download"></i> Scarica</button>
+			
+			<h4 class="text-info pull-right" ng-show="dateCurrent.toISOString().substr(0, 10) == oggi.toISOString().substr(0, 10)"><i class="fas fa-info-circle"></i> Stai visualizzando le sostituzioni di oggi</h4>
+		</div>
+		
+		<div class="table-responsive">
+			<table class="table table-bordered tabella-sostituzioni">
+				<thead>
+					<th>Docente Assente</th>
+					<th class="text-center">Ora</th>
+					<th class="text-center">Classe</th>
+					<th>Docente supplente</th>
+					<th class="text-center">P</th>
+					<th class="text-center">D</th>
+					<th class="text-center">R</th>
+				</thead>
+				<tbody>
+					<tr ng-repeat-start="s in sostituzioniSalvate track by $index" class="v-align-middle" ng-class="{'bg-light': $odd}">
+						<td rowspan="{{s.righe.length + 1}}">{{docenteById(s.idDocAssente).descrizione}}</td>
+					</tr>
+					<tr ng-repeat="r in s.righe track by $index" class="supplenza" ng-repeat-end>
+						<td class="text-center">{{r.ora}}</td>
+						<td class="text-center">{{classeById(r.idClasse).classe}}</td>
+						<td>
+							<span ng-show="r.idDocSostituto != -1">
+								{{docenteById(r.idDocSostituto).descrizione}}
+							</span>
+							<span ng-show="r.idDocSostituto == '-1'">
+								{{r.note}}
+							</span>
+						</td>
+						<td>
+							<label class="checkbox-container">
+								<input type="checkbox" ng-true-value="1" ng-false-value="0" disabled ng-model="sostituzioniSalvate[$parent.$index].righe[$index].tipologia.P">
+								<span class="checkmark"></span>
+							</label>
+						</td>
+						<td>
+							<label class="checkbox-container">
+								<input type="checkbox" ng-true-value="1" ng-false-value="0" disabled ng-model="sostituzioniSalvate[$parent.$index].righe[$index].tipologia.D">
+								<span class="checkmark"></span>
+							</label>
+						</td>
+						<td>
+							<label class="checkbox-container">
+								<input type="checkbox" ng-true-value="1" ng-false-value="0" disabled ng-model="sostituzioniSalvate[$parent.$index].righe[$index].tipologia.R">
+								<span class="checkmark"></span>
+							</label>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+	
+	<div ng-show="!alreadyAdded() && !canAdd()">
+		<div class="text-center" style="margin: 15vh">
+			<i class="fas fa-check-circle text-success" style="font-size: 150px"></i><br/><br/>
+			<p>Nessuna supplenza registrata</p>	
+		</div>
+	</div>
+	
+	<div ng-show="!alreadyAdded() && canAdd() || editing">
+		<!-- Trigger the modal with a button -->
+		<button type="button" class="btn btn-primary btn-lg" ng-click="addSostituzione()">
+			<i class="fas fa-plus"></i> aggiungi
+		</button>
+		<h4 class="text-warning pull-right" ng-show="dateCurrent.toISOString().substr(0, 10) == oggi.toISOString().substr(0, 10)"><i class="fas fa-exclamation-circle"></i> Stai modificando le sostituzioni di oggi</h4>
+		<br><br>
+		
+		<div class="table-responsive">
+			<table class="table tabella-sostituzioni" style="margin-bottom: 50px;">
+				<thead>
+					<th></th>
+					<th></th>
+					<th>Docente Assente</th>
+					<th>Ora</th>
+					<th>Classe</th>
+					<th>Docente Supplente</th>
+					<th>P</th>
+					<th>D</th>
+					<th>R</th>
+					<th></th>
+				</thead>
+				<tbody>
+					<tr ng-repeat-start="s in sostituzioni track by $index">
+						<td rowspan="{{s.righe.length + 1}}">
+							<button class="btn btn-md btn-success" ng-disabled="sostituzioni[$index].righe.length >= 5" ng-click="addRigaSostituzione($index)">
+								<i class="fas fa-plus"></i>
+							</button>
+						</td>
+						<td rowspan="{{s.righe.length + 1}}" class="v-align-middle">
+							<button class="btn btn-md btn-danger" ng-click="removeSostituzione($index)" style="display: inline-block">
+								<i class="fas fa-minus"></i>
+							</button>
+						</td>
+						<td rowspan="{{s.righe.length + 1}}" class="v-align-middle" ng-class="{'bg-light': $odd}">
+							
+							<select class="sel-docAssente form-control" style="width: 100%;" js-select2 ng-model="sostituzioni[$index].idDocAssente">
+								<option value="">Seleziona...</option>
+								<option ng-repeat="d in docenti" value="{{d.id}}">{{d.descrizione}}</option>
+							</select>
+						</td>
+					</tr>
+					<tr ng-repeat="r in s.righe track by $index" class="supplenza" ng-repeat-end>
+						<td>
+							<select class="form-control sel-ora" style="width: 50px;" js-select2 ng-model="sostituzioni[$parent.$index].righe[$index].ora">
+								<option value="">Seleziona...</option>
+								<option value="1">1</option>
+								<option value="2">2</option>
+								<option value="3">3</option>
+								<option value="4">4</option>
+								<option value="5">5</option>
+							</select>
+						</td>
+						<td>
+							<select class="sel-classe form-control" style="width: 100%;" js-select2 ng-model="sostituzioni[$parent.$index].righe[$index].idClasse">
+								<option value="">Seleziona...</option>
+								<option ng-repeat="c in classi" value="{{c.id}}">{{c.classe}}</option>
+							</select>
+						</td>
+						<td>
+							<select class="sel-docSupplente form-control" style="width: 100%;" js-select2 ng-model="sostituzioni[$parent.$index].righe[$index].idDocSostituto">
+								<option value="">Seleziona...</option>
+								<option value="-1">Altro...</option>
+								<option ng-repeat="d in docenti" value="{{d.id}}" ng-if="d.id != s.idDocAssente">{{d.descrizione}}</option>
+							</select>
+							<span ng-show="sostituzioni[$parent.$index].righe[$index].idDocSostituto == -1">
+								&nbsp;
+								<input ng-model="sostituzioni[$parent.$index].righe[$index].note" type="text" class="form-control"/>
+							</span>
+						</td>
+						<td>
+							<label class="checkbox-container">
+								<input type="checkbox" ng-true-value="1" ng-false-value="0" ng-model="sostituzioni[$parent.$index].righe[$index].tipologia.P">
+								<span class="checkmark"></span>
+							</label>
+						</td>
+						<td>
+							<label class="checkbox-container">
+								<input type="checkbox" ng-true-value="1" ng-false-value="0"  ng-model="sostituzioni[$parent.$index].righe[$index].tipologia.D">
+								<span class="checkmark"></span>
+							</label>
+						</td>
+						<td>
+							<label class="checkbox-container">
+								<input type="checkbox" ng-true-value="1" ng-false-value="0" ng-model="sostituzioni[$parent.$index].righe[$index].tipologia.R">
+								<span class="checkmark"></span>
+							</label>
+						</td>
+						<td>
+							<button class="btn btn-danger btn-sm" ng-click="eliminaRigaSostituzione($index, $parent.$index)"><i class="fas fa-trash"></i></button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+			<div class="text-center" ng-show="sostituzioni.length == 0">
+				<h3>Clicca su <strong>Aggiungi</strong></h3>	
+			</div>
+		</div>
+	
+		<div class="form-group row">
+			<button data-toggle="modal" ng-click="clearSostituzioni()" class="btn btn-warning btn-md">Annulla <i class="fas fa-undo"></i></button> &nbsp;&nbsp;&nbsp;&nbsp;
+			<button data-toggle="modal" ng-click="post()" ng-disabled="sostituzioni.length == 0" data-target="#anteprima-sostituzioni" class="btn btn-success btn-md">Conferma <i class="fas fa-check"></i></button>
+		</div>
+		
+	</div>
+</div>
+
+
+
+<div class="modal" id="anteprima-sostituzioni" role="modal">
+	<div class="modal-dialog modal-lg">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h3 class="modal-title">Anteprima</h3>
+			</div>
+			<div class="modal-body">
+				<div class="table-responsive">
+					<table class="table table-bordered tabella-sostituzioni">
+						<thead>
+							<th>Docente Assente</th>
+							<th>Ora</th>
+							<th>Classe</th>
+							<th>Docente supplente</th>
+							<th>P</th>
+							<th>D</th>
+							<th>R</th>
+						</thead>
+						<tbody>
+							<tr ng-repeat-start="s in sostituzioni track by $index" ng-class="{'bg-light': $odd}">
+								<td rowspan="{{s.righe.length + 1}}">{{docenteById(s.idDocAssente).descrizione}}</td>
+							</tr>
+							<tr ng-repeat="r in s.righe track by $index" ng-repeat-end>
+								<td>{{r.ora}}</td>
+								<td>{{classeById(r.idClasse).classe}}</td>
+								<td>
+									<span ng-show="r.idDocSostituto != -1">
+										{{docenteById(r.idDocSostituto).descrizione}}
+									</span>
+									<span ng-show="r.idDocSostituto == -1">
+										{{r.note}}
+									</span>
+								</td>
+								<td>
+									<label class="checkbox-container">
+										<input type="checkbox" ng-true-value="1" ng-false-value="0" disabled ng-model="sostituzioni[$parent.$index].righe[$index].tipologia.P">
+										<span class="checkmark"></span>
+									</label>
+								</td>
+								<td>
+									<label class="checkbox-container">
+										<input type="checkbox" ng-true-value="1" ng-false-value="0" disabled ng-model="sostituzioni[$parent.$index].righe[$index].tipologia.D">
+										<span class="checkmark"></span>
+									</label>
+								</td>
+								<td>
+									<label class="checkbox-container">
+										<input type="checkbox" ng-true-value="1" ng-false-value="0" disabled ng-model="sostituzioni[$parent.$index].righe[$index].tipologia.R">
+										<span class="checkmark"></span>
+									</label>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button class="btn btn-success btn-sm" ng-click="salvaSostituzioni()" data-dismiss="modal">Salva</button>
+				<button class="btn btn-danger btn-sm" data-dismiss="modal">Annulla</button>
+			</div>
+		</div>
+	</div>
+</div>

@@ -4,7 +4,19 @@ body {
 	padding: 0;
 	position: relative;
 	padding-top: 50px;
-	padding-bottom: 60px;
+	padding-bottom: 100px;
+}
+
+footer {
+	color: white;
+	background-color: #302D2D;
+	padding: 20px;
+	margin: 0;
+	position: fixed;
+	bottom: 0;
+	z-index: 2;
+	width: 100%;
+	height: 100px;
 }
 /*
 input[type=text], input[type=password] {
@@ -101,12 +113,6 @@ input[type=text], input[type=password] {
 	color: white;
 }
 
-footer {
-	color: white;
-	background-color: #302D2D;
-	padding: 20px;
-	margin: 0;
-}
 
 
 .db-activity-1 {
@@ -144,6 +150,38 @@ footer {
 	margin-bottom: 20px;
 }
 
+.sidenav {
+	background-color: #e8e6e6;
+	height: 100%;
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 250px;
+	/*min-width: 200px;
+	max-width: 250px;*/
+	overflow-x: hidden;
+	z-index: 1;
+	padding-top: 50px;
+}
+
+.sidenav > .sidenav-title {
+	padding-left: 20px;
+}
+
+.sidenav a {
+	padding: 6px 8px 6px 20px;
+  	text-decoration: none;
+  	font-size: 17px;
+  	color: #818181;
+  	display: block;
+	border-radius: 0 30px 30px 0;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+  background-color: black;
+}
+
 .bg-black {
 	background-color: black;
 	color: white;
@@ -155,13 +193,17 @@ footer {
 }
 .activity-title {
 	font-size: 20px;
-	padding: 5px;
+	padding: 2px;
+	text-align: center;
+	border-radius: 20px 20px 0 0;
 }
 .activity-description {
-	padding: 10px;
+	padding: 15px;
 	border-left: 1px solid black;
 	border-right:  1px solid black;
 	border-bottom:  1px solid black;
+	border-radius: 0 0 20px 20px;
+	box-shadow: -1px 14px 25px 1px rgba(0,0,0,0.61)
 }
 
 .evento {
@@ -171,10 +213,7 @@ footer {
 	margin-bottom: 10px;
 }
 
-.home-left, .home-right {
-	max-height: 700px;
-	overflow-y: scroll;
-}
+
 
 .sel-aula-btn {
 	color: white;
@@ -186,12 +225,19 @@ footer {
 .sel-aula-classe {
 	color: white;
 	padding: 20px;
-	background-color: #686a85;
+	background-color: /*#686a85*/ #94c9ff;
 	margin: 5px;
+	border-radius: 5px;
 }
 
 .border {
 	border: 0.5px solid black;
+}
+
+.home-today-events, .home-future-events {
+	/*max-height: 700px;
+	overflow-y: scroll;*/
+	padding: 2%;
 }
 
 .home-right::-webkit-scrollbar-track
@@ -200,36 +246,32 @@ footer {
 	border-radius: 10px;
 	background-color: #F5F5F5;
 }
-.home-right::-webkit-scrollbar
+.home-today-events::-webkit-scrollbar
 {
 	width: 5px;
 	background-color: #F5F5F5;
 }
 
-.home-right::-webkit-scrollbar-thumb
+.home-today-events::-webkit-scrollbar-thumb
 {
 	border-radius: 10px;
 	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
 	background-color: #555;
 }
 
-
-
-
-
-.home-left::-webkit-scrollbar-track
+.home-future-events::-webkit-scrollbar-track
 {
 	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
 	border-radius: 10px;
 	background-color: #F5F5F5;
 }
-.home-left::-webkit-scrollbar
+.home-future-events::-webkit-scrollbar
 {
 	width: 5px;
 	background-color: #F5F5F5;
 }
 
-.home-left::-webkit-scrollbar-thumb
+.home-future-events::-webkit-scrollbar-thumb
 {
 	border-radius: 10px;
 	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3);
@@ -247,6 +289,136 @@ footer {
 	overflow-y: scroll;
 	margin-bottom: 25px;
 }
+
+.admin-dash-card {
+	padding: 20px;
+	border: solid black 1px;
+	border-radius: 5px;
+	margin: 2%;
+	/*box-shadow: 5px 5px 5px 2px black;*/
+}
+
+.admin-dash-card:hover {
+	background-color: #d0d4d6;
+	/*box-shadow: 2px 2px 5px 2px black;*/
+	cursor: pointer;
+
+}
+
+
+/* Customize the label (the container) */
+.checkbox-container {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  font-size: 22px;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide the browser's default checkbox */
+.checkbox-container input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+/* Create a custom checkbox */
+.checkmark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 25px;
+  width: 25px;
+  background-color: #eee;
+}
+
+/* On mouse-over, add a grey background color */
+.checkbox-container:hover input ~ .checkmark {
+  background-color: #ccc;
+}
+
+/* When the checkbox is checked, add a blue background */
+.checkbox-container input:checked ~ .checkmark {
+  background-color: #2196F3;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+  content: "";
+  position: absolute;
+  display: none;
+}
+
+/* Show the checkmark when checked */
+.checkbox-container input:checked ~ .checkmark:after {
+  display: block;
+}
+
+/* Style the checkmark/indicator */
+.checkbox-container .checkmark:after {
+  left: 9px;
+  top: 5px;
+  width: 5px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 3px 3px 0;
+  -webkit-transform: rotate(45deg);
+  -ms-transform: rotate(45deg);
+  transform: rotate(45deg);
+}
+
+.date-changer {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.date-changer > .icon, .today{
+	font-size: 20px;
+	cursor: pointer;
+	padding: 10px;
+	border-radius: 10px;
+}
+
+.date-changer > .icon:hover {
+	background-color: #e1e5e8;
+}
+
+.tabella-sostituzioni tr.supplenza td, td.v-align-middle {
+	vertical-align: middle !important;
+	height: 70px;
+}
+
+table.display td  {
+	height: 10px! important;
+}
+
+.bg-light {
+	background-color: #ededed;
+}
+
+/*.db-event-tab * {
+	display: inline;
+}
+
+.db-event-tab-date {
+	width: 20%;
+	padding: 10px;
+
+	float: left;
+}
+
+.db-event-tab-info {
+	width: 80%;
+	padding: 10px;
+}*/
 
 /*
 blu 86, 168, 220

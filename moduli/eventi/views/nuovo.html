@@ -8,6 +8,15 @@
 			<p class="text-muted">Campi obbligatori*</p>
 			<form style="margin-bottom: 20px;">
 				<div class="row">
+					<div class="col-xs-12" ng-show="isAdmin">
+						<div class="form-group">
+							<label>Docente*</label>
+							<select name="description" ng-model="evento.idDocente" class="form-control" js-select2>
+								<option value="">Seleziona...</option>
+								<option ng-repeat="d in docenti track by $index" value="{{d.id}}">{{d.descrizione}}</option>
+							</select>
+						</div>
+					</div>
 					<div class="col-xs-12">
 						<div class="form-group">
 							<label>Descrizione*</label>
@@ -85,12 +94,16 @@
 			      </div>
 			      <div class="modal-body">
 			      	
-			      	<span ng-show="(selezionaAula.step == 2 || selezionaAula.step == 3)  && selezionaAula.tipo != 'aula'" class="label label-info">
+			      	<span ng-show="(selezionaAula.step == 2 || selezionaAula.step == 3)  && selezionaAula.tipo == 2" class="label label-info">
 			      		Laboratorio
 			      	</span>
 			      	&nbsp
-			      	<span ng-show="(selezionaAula.step == 2 || selezionaAula.step == 3) && selezionaAula.tipo == 'aula'" class="label label-info">
+			      	<span ng-show="(selezionaAula.step == 2 || selezionaAula.step == 3) && selezionaAula.tipo == 1" class="label label-info">
 			      		Classe
+			      	</span>
+			      	&nbsp
+					<span ng-show="(selezionaAula.step == 2 || selezionaAula.step == 3) && selezionaAula.tipo == 3" class="label label-info">
+			      		Speciali
 			      	</span>
 			      	&nbsp
 			      	<span ng-show="selezionaAula.step == 3 && selezionaAula.edificio == 1" class="label label-primary">
@@ -108,14 +121,20 @@
 			      	<div ng-show="selezionaAula.step == 1">
 			      		<div class="row">
 			      			<div class="col-sm-6">
-			      				<div class="text-center sel-aula-btn" ng-click="selezionaTipo('---')">
+			      				<div class="text-center sel-aula-btn" ng-click="selezionaTipo(2)">
 			      					LABORATORIO
 			      				</div>
 			      			</div>
 
 			      			<div class="col-sm-6">
-			      				<div class="text-center sel-aula-btn" ng-click="selezionaTipo('aula')">
+			      				<div class="text-center sel-aula-btn" ng-click="selezionaTipo(1)">
 			      					CLASSE
+			      				</div>
+			      			</div>
+							  
+							<div class="col-sm-12">
+			      				<div class="text-center sel-aula-btn" ng-click="selezionaTipo(3)">
+			      					SPECIALI
 			      				</div>
 			      			</div>
 			      		</div>
@@ -145,10 +164,12 @@
 			      				<div class="text-center" ng-show="aule.length == 0">
 			      					<h3 class="text-info">Nessun risultato</h3>
 			      				</div>
-			      				<div class="row">
-			      					<div ng-class="{'col-sm-3': selezionaAula.tipo == 'aula', 'col-sm-6': selezionaAula.tipo != 'aula'}" ng-repeat="a in aule">
-			      						<div class="sel-aula-classe text-center" data-dismiss="modal" ng-click="confermaAula(a.id, a.cod_aula)">
+			      				<div class="row" style="max-height: 500px; overflow: scroll">
+			      					<div ng-class="{'col-sm-3': selezionaAula.tipo == 1, 'col-sm-6': selezionaAula.tipo == 2 || selezionaAula.tipo == 3}" ng-repeat="a in aule">
+			      						<div class="sel-aula-classe text-center" data-dismiss="modal" ng-click="confermaAula(a.id, a.aula)">
 			      							<strong>{{a.cod_aula}}</strong><br>
+											{{a.aula}}
+											<p class="text-muted">{{a.descrizione}}</p>
 			      						</div>
 			      					</div>
 			      				</div>

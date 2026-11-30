@@ -23,8 +23,7 @@ function dateTimePicker($rootScope) {
                     close: 'glyphicon glyphicon-remove'
                 } 
             })
-            
-            console.log("Bho chissa");
+
             $(element).on('focus', function()
             {
                 $(this).data("DateTimePicker").show();
@@ -32,32 +31,46 @@ function dateTimePicker($rootScope) {
             
             $(element).on('dp.change', function()
             {
-                console.log($(element).val())
                 scope.$apply(function()
                 {
                     ngModel.$setViewValue($(element).val());
                     ngModel.$render();
                 });
-                console.log(ngModel);
             });
 
             //Local event change
             $(element).on('blur', function () {
-
-                
-
-
-                /*// returns moments.js format object
-                scope.dateTime = new Date(elem.data("DateTimePicker").getDate().format());
-                // Global change propagation
-                $rootScope.$broadcast("emit:dateTimePicker", {
-                    location: scope.location,
-                    action: 'changed',
-                    dateTime: scope.dateTime,
-                    example: scope.useCurrent
-                });
-                scope.$apply();*/
             });
+        }
+    };
+}
+
+
+app.directive('jsSelect2', iniSelect2);
+function iniSelect2($rootScope) {
+    return {
+        require: '?ngModel',
+        restrict: 'AE',
+        link: function (scope, element, attrs, ngModel) {
+
+            $(element).select2({
+                placeholder: 'Seleziona',
+                dropdownAutoWidth: true,
+                width: 'resolve'
+            });
+            
+            $(element).on('change', function() {
+                 var val = $(element).val();
+                 scope.$apply(function() {
+                     ngModel.$setViewValue(val);
+                 });
+            });
+            
+            ngModel.$render = function() {
+                 //if this is called, the model was changed outside of select, and we need to set the value
+                //not sure what the select2 api is, but something like:
+                element.value = ngModel.$viewValue;
+            }
         }
     };
 }

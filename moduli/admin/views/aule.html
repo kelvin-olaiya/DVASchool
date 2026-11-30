@@ -1,0 +1,43 @@
+<div class="container">
+	<div class="row">
+		<div class="col-xs-12" style="margin: 30px 0">
+			<button class="btn btn-success btn-lg pull-right" ng-click="salva()">Salva</button>
+		</div>
+		<div class="col-xs-12">
+			<div class="table-responsive">
+				<table class="table">
+					<thead>
+						<th>Codice aula</th>
+						<th>Aula</th>
+						<th>descrizione</th>
+						<th>Edificio</th>
+						<th>Tipo</th>
+						<th>Piano</th>
+					</thead>
+					<tbody>
+						<tr ng-repeat="a in aule track by $index">
+							<td>{{a.cod_aula}}</td>
+							<td>
+								<span ng-show="a.id == 0">
+									{{a.aula}}
+								</span>
+								<span  ng-show="a.id != 0">
+									<input type="text" ng-model="aule[$index].aula" class="form-control" style="width: 100px; text-transform:uppercase"/>
+								</span>
+								
+							</td>
+							<td>{{a.descrizione}}</td>
+							<td>{{a.edificio}}</td>
+							<td>{{a.tipo}}</td>
+							<td>{{a.piano}}</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="col-xs-12" style="margin: 30px 0">
+			<button class="btn btn-success btn-lg pull-right" ng-click="salva()">Salva</button>
+		</div>
+	</div>
+</div>
+

@@ -6,7 +6,7 @@ class EventiMgr
 	public function getAule($edificio, $tipo, $giorno='', $inizio='', $fine='')
 	{
 		global $db;
-		$sql = "SELECT * FROM klv_aule ";
+		$sql = "SELECT * FROM aule ";
 
 		$params = array();
 		$filters = array();
@@ -17,9 +17,9 @@ class EventiMgr
 			$params[] = $edificio;
 		}
 
-		if($tipo > '')
+		if($tipo > 0)
 		{
-			$filters[] = $tipo == 'aula' ? " tipo = ? " : " tipo != ? ";
+			$filters[] = " tipo = ? ";
 			$params[] = $tipo;
 		}
 
@@ -50,7 +50,7 @@ class EventiMgr
 
 			if($giorno > '' && $inizio > '' && $fine > '')
 			{
-				$sql = "SELECT idAula, dalle, alle FROM klv_attivita WHERE giorno = ? ";
+				$sql = "SELECT idAula, dalle, alle FROM attivita WHERE giorno = ? ";
 				$query2 = $db->prepare($sql);
 				$query2->execute(array(dateForDB($giorno)));
 
@@ -85,7 +85,7 @@ class EventiMgr
 			$idAula = 0;
 		}
 		
-		$sql = "INSERT INTO klv_attivita (giorno, dalle, alle, descrizione, idDocente, idAula, note) VALUES (?,?,?,?,?,?,?)";
+		$sql = "INSERT INTO attivita (giorno, dalle, alle, descrizione, idDocente, idAula, note) VALUES (?,?,?,?,?,?,?)";
 		$params = array( dateForDB($giorno),$dalle, $alle, $descrizione, $idDocente, $idAula, $note);
 
 		$query = $db->prepare($sql);
@@ -98,21 +98,21 @@ class EventiMgr
 	{
 		global $db;
 
-		$sql = "SELECT klv_attivita.id, klv_aule.cod_aula as aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
-				klv_attivita.dalle, klv_attivita.alle, klv_attivita.note, klv_attivita.descrizione
-				FROM klv_attivita
-				JOIN klv_aule ON klv_aule.id = klv_attivita.idAula
-				JOIN klv_docenti ON klv_attivita.idDocente = klv_docenti.id
-				WHERE klv_attivita.giorno > CURDATE() ";
+		$sql = "SELECT attivita.id, aule.aula, CONCAT(docenti.cognome, ' ', docenti.nome) as docente, attivita.giorno, 
+				attivita.dalle, attivita.alle, attivita.note, attivita.descrizione
+				FROM attivita
+				JOIN aule ON aule.id = attivita.idAula
+				JOIN docenti ON attivita.idDocente = docenti.id
+				WHERE attivita.giorno > CURDATE() ";
 		$params = array();
 
 		if($idDocente > 0)
 		{
-			$sql .= " AND klv_attivita.idDocente = ? ";
+			$sql .= " AND attivita.idDocente = ? ";
 			$params[] = $idDocente;
 		}
 
-		$sql .= " ORDER BY klv_attivita.giorno ASC ";
+		$sql .= " ORDER BY attivita.giorno ASC ";
 
 		$query = $db->prepare($sql);
 		$query->execute($params);
@@ -131,21 +131,21 @@ class EventiMgr
 	{
 		global $db;
 
-		$sql = "SELECT klv_attivita.id, klv_aule.cod_aula as aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
-				klv_attivita.dalle, klv_attivita.alle, klv_attivita.note, klv_attivita.descrizione
-				FROM klv_attivita
-				JOIN klv_aule ON klv_aule.id = klv_attivita.idAula
-				JOIN klv_docenti ON klv_attivita.idDocente = klv_docenti.id
-				WHERE klv_attivita.giorno = CURDATE() ";
+		$sql = "SELECT attivita.id, aule.aula, CONCAT(docenti.cognome, ' ', docenti.nome) as docente, attivita.giorno, 
+				attivita.dalle, attivita.alle, attivita.note, attivita.descrizione, aule.cod_aula
+				FROM attivita
+				JOIN aule ON aule.id = attivita.idAula
+				JOIN docenti ON attivita.idDocente = docenti.id
+				WHERE attivita.giorno = CURDATE() ";
 		$params = array();
 
 		if($idDocente > 0)
 		{
-			$sql .= " AND klv_attivita.idDocente = ? ";
+			$sql .= " AND attivita.idDocente = ? ";
 			$params[] = $idDocente;
 		}
 
-		$sql .= " ORDER BY klv_attivita.giorno ASC ";
+		$sql .= " ORDER BY attivita.giorno ASC ";
 
 		$query = $db->prepare($sql);
 		$query->execute($params);
@@ -163,7 +163,7 @@ class EventiMgr
 	public function eliminaEvento($idEvento)
 	{
 		global $db;
-		$sql = "DELETE FROM klv_attivita WHERE id = ?";
+		$sql = "DELETE FROM attivita WHERE id = ?";
 		$query = $db->prepare($sql);
 		$query->execute(array($idEvento));
 
@@ -173,18 +173,18 @@ class EventiMgr
 	public function report($idDocente=0)
 	{
 		global $db;
-		$sql = "SELECT klv_attivita.id, klv_aule.cod_aula as aula, CONCAT(klv_docenti.cognome, ' ', klv_docenti.nome) as docente, klv_attivita.giorno, 
-				klv_attivita.dalle, klv_attivita.alle, klv_attivita.note, klv_attivita.descrizione
-				FROM klv_attivita
-				JOIN klv_aule ON klv_aule.id = klv_attivita.idAula
-				JOIN klv_docenti ON klv_attivita.idDocente = klv_docenti.id ";
+		$sql = "SELECT attivita.id, aule.aula, CONCAT(docenti.cognome, ' ', docenti.nome) as docente, attivita.giorno, 
+				attivita.dalle, attivita.alle, attivita.note, attivita.descrizione
+				FROM attivita
+				JOIN aule ON aule.id = attivita.idAula
+				JOIN docenti ON attivita.idDocente = docenti.id ";
 		
 		$params = array();
 		$filters = array();
 
 		if($idDocente > 0)
 		{
-			$filters[] = " klv_attivita.idDocente = ? ";
+			$filters[] = " attivita.idDocente = ? ";
 			$params[] = $idDocente;
 		}
 
@@ -202,7 +202,7 @@ class EventiMgr
 				$sql .= $filters[$i];
 			}
 		}
-		$sql .= " ORDER BY klv_attivita.giorno ASC ";
+		$sql .= " ORDER BY attivita.giorno ASC ";
 		$query = $db->prepare($sql);
 		$query->execute($params);
 
