@@ -6,7 +6,7 @@ class DocentiMgr
 	public function createDocente($nome, $cognome, $username)
 	{
 		global $db;
-		$sql = "INSERT INTO docenti (nome, cognome, username) VALUES (?,?,?)";
+		$sql = "INSERT INTO klv_docenti (nome, cognome, username) VALUES (?,?,?)";
 		$query = $db->prepare($sql);
 		$params = array(ucwords(strtolower($nome)),ucwords(strtolower($cognome)), $username);
 		
@@ -24,7 +24,7 @@ class DocentiMgr
 	{
 		global $db;
 
-		$sql = "SELECT id FROM docenti WHERE username = ?";
+		$sql = "SELECT id FROM klv_docenti WHERE username = ?";
 		$query = $db->prepare($sql);
 		$query->execute(array($username));
 
@@ -34,7 +34,7 @@ class DocentiMgr
 	public function getData($username)
 	{
 		global $db;
-		$sql = "SELECT * FROM docenti WHERE username = ?";
+		$sql = "SELECT * FROM klv_docenti WHERE username = ?";
 		$query = $db->prepare($sql);
 		$query->execute(array($username));
 
@@ -48,7 +48,7 @@ class DocentiMgr
 	{
 		global $db;
 
-		$sql = "SELECT id,  CONCAT(nome, ' ', cognome) as descrizione, nome, cognome, username FROM docenti where id != -1 ORDER BY cognome";
+		$sql = "SELECT id,  CONCAT(nome, ' ', cognome) as descrizione, nome, cognome, username FROM klv_docenti where id != -1 ORDER BY cognome";
 
 		$query = $db->prepare($sql);
 		$query->execute();

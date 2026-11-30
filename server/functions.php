@@ -88,13 +88,13 @@ function dumpDocentiFromLDAP()
 			$docente['cognome'] = $doc['sn'][0];
 			$docente['username'] = $doc['cn'][0];
 			
-			$sql = "SELECT id FROM docenti WHERE username = ? ";
+			$sql = "SELECT id FROM klv_docenti WHERE username = ? ";
 			$query = $db->prepare($sql);
 			$query->execute(array($docente['username']));
 			
 			if($query->rowCount() == 0)
 			{
-				$s = " INSERT INTO docenti (nome, cognome, username) VALUES (?,?,?) ";
+				$s = " INSERT INTO klv_docenti (nome, cognome, username) VALUES (?,?,?) ";
 				$params = array($docente['nome'], $docente['cognome'], $docente['username']);		
 				
 				try
@@ -146,14 +146,14 @@ function dumpClassiFromLDAP()
 			{
 				error_log("Controllo: ".$classe);
 
-				$sql = "SELECT id FROM classi WHERE classe = ? ";
+				$sql = "SELECT id FROM klv_classi WHERE classe = ? ";
 				$query = $db->prepare($sql);
 
 				$query->execute(array($classe));
 
 				if($query->rowCount() == 0)
 				{
-					$sql = "INSERT INTO classi (classe) VALUES (?) ";
+					$sql = "INSERT INTO klv_classi (classe) VALUES (?) ";
 					$query = $db->prepare($sql);
 
 					$query->execute(array($classe));

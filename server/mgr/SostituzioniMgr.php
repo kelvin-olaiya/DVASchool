@@ -9,7 +9,7 @@ class SostituzioniMgr
 		
 		$db->beginTransaction();
 		
-		$sql = "DELETE FROM sostituzioni WHERE giorno = ? ";
+		$sql = "DELETE FROM klv_sostituzioni WHERE giorno = ? ";
 		$query = $db->prepare($sql);
 		$query->execute(array($giorno));
 		
@@ -23,12 +23,12 @@ class SostituzioniMgr
 				
 				if($r['idDocSostituto'] > -1)
 				{
-					$sql = "INSERT INTO sostituzioni (idDocAssente,idDocSupplente,giorno,ora,idClasse,P,D,R) VALUES (?,?,?,?,?,?,?,?) ";
+					$sql = "INSERT INTO klv_sostituzioni (idDocAssente,idDocSupplente,giorno,ora,idClasse,P,D,R) VALUES (?,?,?,?,?,?,?,?) ";
 					$params = array($idDocAssente,$r['idDocSostituto'],$giorno,$r['ora'],$r['idClasse'],$r['tipologia']['P'],$r['tipologia']['D'],$r['tipologia']['R']);
 				}
 				else
 				{
-					$sql = "INSERT INTO sostituzioni (idDocAssente,idDocSupplente,giorno,ora,idClasse,P,D,R, note) VALUES (?,?,?,?,?,?,?,?,?) ";
+					$sql = "INSERT INTO klv_sostituzioni (idDocAssente,idDocSupplente,giorno,ora,idClasse,P,D,R, note) VALUES (?,?,?,?,?,?,?,?,?) ";
 					$params = array($idDocAssente,$r['idDocSostituto'],$giorno,$r['ora'],$r['idClasse'],$r['tipologia']['P'],$r['tipologia']['D'],$r['tipologia']['R'], $r['note']);
 				}
 				
@@ -55,7 +55,7 @@ class SostituzioniMgr
 		
 		$db->beginTransaction();
 
-		$sql = "DELETE FROM sostituzioni WHERE giorno = ? ";
+		$sql = "DELETE FROM klv_sostituzioni WHERE giorno = ? ";
 		$query = $db->prepare($sql);
 		try
 		{
@@ -76,10 +76,10 @@ class SostituzioniMgr
 		global $db;
 		
 		$sql = "SELECT s.*, CONCAT(da.nome,' ',da.cognome) as docAssente, CONCAT(ds.nome,' ',ds.cognome) as docSupplente, c.classe, s.note
-				FROM sostituzioni as s
-				JOIN docenti as da ON da.id = s.idDocAssente
-				JOIN docenti as ds ON ds.id = s.idDocSupplente
-				JOIN classi as c ON c.id = s.idClasse
+				FROM klv_sostituzioni as s
+				JOIN klv_docenti as da ON da.id = s.idDocAssente
+				JOIN klv_docenti as ds ON ds.id = s.idDocSupplente
+				JOIN klv_classi as c ON c.id = s.idClasse
 				WHERE s.giorno = ? 
 				ORDER BY s.ora";
 				
@@ -130,10 +130,10 @@ class SostituzioniMgr
 		global $db;
 		
 		$sql = "SELECT s.*, da.cognome,da.nome, CONCAT(da.nome,' ',da.cognome) as assente, CONCAT(ds.nome,' ',ds.cognome) as supplente, c.classe
-				FROM sostituzioni as s
-				JOIN docenti as da ON da.id = s.idDocAssente
-				JOIN docenti as ds ON ds.id = s.idDocSupplente
-				JOIN classi as c ON c.id = s.idClasse
+				FROM klv_sostituzioni as s
+				JOIN klv_docenti as da ON da.id = s.idDocAssente
+				JOIN klv_docenti as ds ON ds.id = s.idDocSupplente
+				JOIN klv_classi as c ON c.id = s.idClasse
 				WHERE s.giorno = ? 
 				ORDER BY da.cognome ASC, s.ora ASC, s.idClasse";
 				

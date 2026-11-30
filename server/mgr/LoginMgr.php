@@ -70,7 +70,7 @@ class LoginMgr
 			error_log("Controllo: ".$doc['nome']." ".$doc['cognome']);
 			// controllo se il docente e gia presente, per ora controllo 
 			// l'username perche presumo sia univoco, poi sti cazzi...
-			$sql = "SELECT id FROM docenti WHERE username = ? ";
+			$sql = "SELECT id FROM klv_docenti WHERE username = ? ";
 			$query = $db->prepare($sql);
 
 			$query->execute(array($doc['username']));
@@ -80,7 +80,7 @@ class LoginMgr
 			if($query->rowCount() ==  0 &&
 				($doc['nome'] > '' && $doc['cognome'] > '' && $doc['username'] > ''))
 			{
-				$sql = "INSERT INTO docenti (nome, cognome, username) VALUES (?, ?, ?) ";
+				$sql = "INSERT INTO klv_docenti (nome, cognome, username) VALUES (?, ?, ?) ";
 				$query = $db->prepare($sql);
 
 				$query->execute(array($doc['nome'], $doc['cognome'], $doc['username']));

@@ -20,7 +20,7 @@
 				
 				foreach($classi as $c)
 				{
-					$sql = "UPDATE aule SET aula = ? WHERE id = ? ";
+					$sql = "UPDATE klv_aule SET aula = ? WHERE id = ? ";
 					$query = $db->prepare($sql);
 					$query->execute(array(strtoupper($c['aula']), $c['id']));
 				}
@@ -40,7 +40,7 @@
 		switch ($dati['action'])
 		{
 			case 'gc':
-				$sql = "SELECT id, classe FROM classi ORDER BY classe ";
+				$sql = "SELECT id, classe FROM klv_classi ORDER BY classe ";
 				$query = $db->prepare($sql);
 				$query->execute();
 

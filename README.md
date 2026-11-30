@@ -11,15 +11,25 @@ Teachers sign in with their school account, pick a day and a time slot, and the 
 - Room picker filtered by building and room type, showing only rooms free in the chosen slot
 - Lists of upcoming bookings and today's bookings
 - Report of a teacher's own bookings
+- "Special" room type alongside classrooms and other spaces, with a description shown in the picker
 - Cancel a booking
 - Validation: the end time must be after the start time, and bookings can only be made for days after today
+
+### Admin
+
+- Built-in `admin` account (password hash in `ADMIN_PASS`) and an admin user type
+- Book a room on behalf of any teacher
+- Admin dashboard with room management (`/admin/aule`) and substitutions management (`/admin/sostituzioni`)
+- Substitutions: record which teacher covers which class and hour, and export the list as PDF
+- Public substitution display pages for today (`/displaySostituzioni`) and tomorrow (`/displaySostituzioniDomani`), which need no login
+- Import of teachers and classes from the school's LDAP directory
 
 ## Tech stack
 
 **Frontend**
 - AngularJS 1.7 (`ngRoute`, `ngStorage`)
 - Bootstrap 3, Font Awesome
-- SweetAlert2, Moment.js, Bootstrap DateTimePicker
+- SweetAlert2, Moment.js, Bootstrap DateTimePicker, Select2, pdfmake
 
 **Backend**
 - PHP with PDO
@@ -34,14 +44,16 @@ index.html            Entry point of the single page app
 applicazione/         App bootstrap: routes, config, services, directives
 moduli/
   autenticazione/     Login
-  dashboard/          Home and dashboard
+  home/               Home page
+  dashboard/          Dashboard
+  admin/              Rooms, substitutions and admin dashboard
   eventi/             New booking, today's and upcoming bookings, report
 assets/               CSS, images, datetimepicker
 server/
   config.php          Database connection and settings
-  define.php          LDAP and JWT secret constants
-  ws/                 HTTP endpoints (login.php, eventi.php)
-  mgr/                Business logic (LoginMgr, EventiMgr, DocentiMgr)
+  define.php          LDAP, JWT and admin password constants
+  ws/                 HTTP endpoints (login, eventi, docenti, classi, sostituzioni)
+  mgr/                Business logic (LoginMgr, EventiMgr, DocentiMgr, SostituzioniMgr)
   jwt/                JWT library
 ```
 
@@ -51,8 +63,8 @@ You need a web server with PHP (with the `pdo_mysql` and `ldap` extensions), a M
 
 1. Copy the project into your web server's document root.
 2. Edit `server/config.php` with your database host, user, password and database name.
-3. Edit `server/define.php` with your LDAP server details and the secret key used to sign JWTs (`TK_KEY`).
-4. Create the database tables the backend expects: `klv_aule` (rooms), `klv_attivita` (bookings) and `klv_docenti` (teachers).
+3. Edit `server/define.php` with your LDAP server details, the secret key used to sign JWTs (`TK_KEY`) and the bcrypt hash of the admin password (`ADMIN_PASS`, generate it with `password_hash($pwd, PASSWORD_BCRYPT)`).
+4. Create the database tables the backend expects, all with the `klv_` prefix: `klv_aule` (rooms), `klv_attivita` (bookings), `klv_docenti` (teachers), `klv_classi` (classes) and `klv_sostituzioni` (substitutions).
 5. Open `index.html` in the browser through the web server.
 
 The frontend calls the backend at `server/ws/` (see `applicazione/config.js`).
